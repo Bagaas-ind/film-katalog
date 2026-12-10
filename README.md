@@ -1,24 +1,63 @@
-# SAROKA - Modern Movie Catalog 🎬🍿
+# SAROKA — Katalog Film
 
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+Katalog film bergaya Letterboxd untuk menjelajahi koleksi film, melihat halaman detail, memberi rating, menulis ulasan, dan menyusun daftar tontonan.
 
-**SAROKA** adalah platform katalog film modern yang terinspirasi dari *Letterboxd*. Dibangun untuk memberikan pengalaman eksplorasi film yang cepat, estetik, dan interaktif.
+**Live demo:** https://katalogg-film.netlify.app/
 
-## 🌐 Live Demo
-Cek website yang sudah online di sini: **[https://katalogg-film.netlify.app/ ]** 
+## Fitur
 
-## ✨ Fitur Utama
+- Katalog film yang dikelompokkan ke beberapa koleksi.
+- Halaman detail film dengan sinopsis, sutradara, genre, tahun, durasi, poster, dan rating.
+- Halaman review dan daftar film.
+- Rating dan ulasan pengguna yang disimpan di `localStorage` browser.
+- Tampilan dark mode dan layout responsif.
 
-- **Desain UI "Letterboxd-Style"**: Tema *Dark Mode* dengan aksen hijau neon dan bintang rating oranye.
-- **Dynamic Routing**: Setiap film punya halaman detailnya sendiri (`/movie/[id]`) lengkap dengan sinopsis dan sutradara.
-- **Sistem Review**: Pengguna bisa memberikan rating bintang dan menulis ulasan yang tersimpan di *localStorage*.
-- **Katalog 46+ Film**: Terdiri dari film Hollywood, A24, Cinema Asia, dan *Top Rated IMDb*.
-- **Responsive Grid**: Grid film otomatis menyesuaikan layar HP dan Laptop.
+> **Catatan data:** Repository ini menggunakan data katalog lokal dari source code. Rating dan ulasan yang disimpan di browser tidak tersinkron antarperangkat dan tidak memiliki akun/backend bersama. Data bukan feed film real-time.
 
-## 🛠️ Tech Stack
-- **Framework**: Next.js 14 (App Router)
-- **Bahasa**: TypeScript
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
+## Teknologi
+
+- Next.js 16.4.3 (App Router)
+- React 19.3
+- TypeScript
+- Tailwind CSS 4
+- Lucide React
+
+## Menjalankan secara lokal
+
+Persyaratan: Node.js yang kompatibel dengan Next.js 16 dan npm.
+
+```bash
+git clone https://github.com/Bagaas-ind/film-katalog.git
+cd film-katalog
+npm install
+npm run dev
+```
+
+Buka http://localhost:3000.
+
+## Perintah
+
+| Perintah | Fungsi |
+| --- | --- |
+| `npm run dev` | Menjalankan development server |
+| `npm run build` | Membuat production build |
+| `npm run start` | Menjalankan production build |
+| `npm run lint` | Menjalankan ESLint |
+
+## Batasan saat ini
+
+- Belum ada integrasi API film eksternal; katalog berasal dari dataset lokal.
+- Review, rating, dan daftar pengguna disimpan secara lokal di browser, bukan database akun.
+- Data lokal browser dapat hilang jika storage browser dibersihkan.
+- Aplikasi belum menyediakan sinkronisasi pengguna lintas perangkat atau moderasi review berbasis server.
+- Pastikan penggunaan poster, banner, dan materi film mematuhi hak cipta serta ketentuan sumber masing-masing.
+
+## Pengembangan berikutnya
+
+- Tambahkan sumber data film resmi/berlisensi dengan penanganan API key di server.
+- Jika akun dan review online ditambahkan, pindahkan data pengguna ke backend dengan autentikasi dan validasi server.
+- Tambahkan automated test untuk pencarian, halaman detail, rating, dan penyimpanan review.
+
+## Lisensi
+
+Periksa lisensi aset poster/banner secara terpisah. Lisensi kode tidak otomatis memberikan hak penggunaan atas materi film pihak ketiga.
