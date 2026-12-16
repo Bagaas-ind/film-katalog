@@ -8,7 +8,7 @@ export default function ReviewsPage() {
         <Link href="/" className="flex items-center gap-2 text-[#00e054] hover:underline mb-8 font-semibold">
           <ArrowLeft className="w-4 h-4" /> Kembali ke Beranda
         </Link>
-        <h1 className="text-3xl font-bold mb-8 border-b border-[#24272d] pb-4">Recent Reviews</h1>
+        <h1 className="text-3xl font-bold mb-8 border-b border-[#24272d] pb-4">Contoh Ulasan</h1>\n        <p role="note" className="mb-6 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm leading-relaxed text-amber-200">Ulasan di bawah adalah konten contoh untuk pratinjau antarmuka, bukan kiriman pengguna atau ulasan langsung.</p>
         
         <div className="space-y-6">
           <div className="bg-[#1b1e23] border border-[#24272d] rounded-lg p-6">
