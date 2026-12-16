@@ -1,15 +1,10 @@
 "use client";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export default function LoginPage() {
-  const router = useRouter();
-
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulasi login sukses, redirect ke home
-    router.push("/");
   };
 
   return (
@@ -27,7 +22,7 @@ export default function LoginPage() {
             </div>
             <h1 className="text-2xl font-black tracking-widest text-white">SAROKA</h1>
           </div>
-          <p className="text-sm text-[#789]">Sign in to continue to Saroka.</p>
+          <p className="text-sm text-[#789]">Halaman autentikasi belum tersedia.</p>\n          <p role="status" className="mt-4 rounded border border-amber-500/30 bg-amber-500/10 p-3 text-left text-xs leading-relaxed text-amber-200">Form ini hanya tampilan demo. Saroka belum memiliki backend autentikasi; jangan masukkan kata sandi asli.</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
