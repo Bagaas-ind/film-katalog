@@ -80,9 +80,7 @@ export default function MovieDetail({ params }: { params: Promise<{ id: string }
             <span className="text-white font-semibold">{movie.director}</span>
           </div>
 
-          <button className="flex items-center justify-center gap-2 mx-auto md:mx-0 bg-[#00e054] text-black px-10 py-3.5 rounded-full font-bold text-lg hover:bg-[#00c44a] hover:scale-105 transition-all shadow-[0_0_20px_rgba(0,224,84,0.4)]">
-            <Play className="w-5 h-5 fill-black" /> Tonton Trailer
-          </button>
+          <a href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${movie.title} official trailer`)}`} target="_blank" rel="noopener noreferrer" className="mx-auto flex items-center justify-center gap-2 rounded-full bg-[#00e054] px-10 py-3.5 text-lg font-bold text-black shadow-[0_0_20px_rgba(0,224,84,0.4)] transition-all hover:scale-105 hover:bg-[#00c44a] md:mx-0"><Play className="h-5 w-5 fill-black" /> Cari Trailer</a>
         </div>
       </div>
 
