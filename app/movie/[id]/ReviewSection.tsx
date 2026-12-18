@@ -19,9 +19,32 @@ export default function ReviewSection({ movieId }: { movieId: string }) {
 
   // Ambil data review dari localStorage saat halaman dimuat
   useEffect(() => {
-    const saved = localStorage.getItem(`reviews_${movieId}`);
-    if (saved) {
-      setReviews(JSON.parse(saved));
+    try {
+      const saved = localStorage.getItem(`reviews_${movieId}`);
+      if (!saved) {
+        setReviews([]);
+        return;
+      }
+
+      const parsed: unknown = JSON.parse(saved);
+      if (!Array.isArray(parsed)) {
+        setReviews([]);
+        return;
+      }
+
+      setReviews(parsed.filter((item): item is Review =>
+        item !== null &&
+        typeof item === "object" &&
+        typeof item.id === "string" &&
+        typeof item.name === "string" &&
+        typeof item.rating === "number" &&
+        item.rating >= 1 &&
+        item.rating <= 5 &&
+        typeof item.text === "string" &&
+        typeof item.date === "string"
+      ));
+    } catch {
+      setReviews([]);
     }
   }, [movieId]);
 
