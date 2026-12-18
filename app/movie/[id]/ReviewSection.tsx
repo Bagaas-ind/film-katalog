@@ -87,8 +87,9 @@ export default function ReviewSection({ movieId }: { movieId: string }) {
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm text-gray-400 mb-2">Nama Kamu</label>
+              <label htmlFor="review-name" className="block text-sm text-gray-400 mb-2">Nama Kamu</label>
               <input
+                id="review-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -105,6 +106,8 @@ export default function ReviewSection({ movieId }: { movieId: string }) {
                   <button
                     key={star}
                     type="button"
+                    aria-label={`Beri rating ${star} dari 5 bintang`}
+                    aria-pressed={rating === star}
                     onClick={() => setRating(star)}
                     className="focus:outline-none hover:scale-110 transition-transform"
                   >
@@ -122,8 +125,9 @@ export default function ReviewSection({ movieId }: { movieId: string }) {
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-2">Ulasan Kamu</label>
+            <label htmlFor="review-text" className="block text-sm text-gray-400 mb-2">Ulasan Kamu</label>
             <textarea
+              id="review-text"
               value={text}
               onChange={(e) => setText(e.target.value)}
               required
