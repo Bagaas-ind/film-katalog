@@ -50,13 +50,15 @@ export default function ReviewSection({ movieId }: { movieId: string }) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !text) return;
+    const cleanName = name.trim();
+    const cleanText = text.trim();
+    if (!cleanName || !cleanText || cleanName.length > 80 || cleanText.length > 1000) return;
 
     const newReview: Review = {
-      id: Date.now().toString(),
-      name,
-      rating,
-      text,
+      id: crypto.randomUUID(),
+      name: cleanName,
+      rating: Math.min(5, Math.max(1, rating)),
+      text: cleanText,
       date: new Date().toLocaleDateString("id-ID", {
         day: "numeric",
         month: "long",
@@ -91,6 +93,7 @@ export default function ReviewSection({ movieId }: { movieId: string }) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
+                maxLength={80}
                 placeholder="Masukkan nama..."
                 className="w-full bg-[#0f1014] border border-[#2c3440] rounded-lg p-3 text-white focus:outline-none focus:border-[#00e054] transition-colors"
               />
@@ -124,6 +127,7 @@ export default function ReviewSection({ movieId }: { movieId: string }) {
               value={text}
               onChange={(e) => setText(e.target.value)}
               required
+              maxLength={1000}
               rows={3}
               placeholder="Menurutmu film ini gimana?"
               className="w-full bg-[#0f1014] border border-[#2c3440] rounded-lg p-3 text-white focus:outline-none focus:border-[#00e054] transition-colors resize-none"
