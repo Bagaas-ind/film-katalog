@@ -13,3 +13,9 @@ Describe these features as local saves, not cloud synchronization or account-bac
 
 ## Future backend migration
 If accounts or cloud sync are introduced, define ownership rules, deletion behavior, export options, moderation, and database access policies before collecting user-generated content.
+
+## Browser storage resilience
+
+Treat local storage as best-effort persistence, not permanent archival storage. Handle unavailable storage and quota errors without breaking catalog browsing. Validate parsed values before rendering them, and provide a safe fallback when stored data is malformed or from an older application version.
+
+When changing the saved-data shape, define a migration or reset strategy so older browser entries do not cause runtime errors.
